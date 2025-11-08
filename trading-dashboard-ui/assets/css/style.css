@@ -1,0 +1,1394 @@
+/*
+ * Project: Trading Dashboard UI
+ * Description: Styling for a modern, responsive trading dashboard with dark mode,
+ *              glassmorphism, and neon effects.
+ * Author: Your Name/AI Assistant
+ */
+
+/*------------------------------------*\
+  #BASE STYLES
+\*------------------------------------*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Dark Theme Colors */
+    --color-primary: #8a2be2; /* BlueViolet */
+    --color-secondary: #00bcd4; /* Cyan */
+    --color-background: #1a1a2e;
+    --color-surface: #1e2540;
+    --color-card-bg: rgba(30, 37, 64, 0.6); /* Slightly lighter surface for glassmorphism */
+    --color-text-primary: #e0e0e0;
+    --color-text-secondary: #a0a0a0;
+    --color-positive: #00d39d; /* Green */
+    --color-negative: #ff4d4f; /* Red */
+    --color-border: rgba(138, 43, 226, 0.3); /* Purple tint for borders */
+    --color-glow: #8a2be2; /* Neon glow color */
+    --color-btn-gradient-start: #8a2be2;
+    --color-btn-gradient-end: #4b0082; /* Darker purple */
+    --color-hover-bg: rgba(138, 43, 226, 0.1);
+
+    /* Light Theme Colors (will be overridden by .light-mode class) */
+    --light-color-background: #ffffff;
+    --light-color-surface: #f0f2f5;
+    --light-color-card-bg: rgba(255, 255, 255, 0.8);
+    --light-color-text-primary: #333333;
+    --light-color-text-secondary: #666666;
+    --light-color-border: rgba(0, 0, 0, 0.1);
+    --light-color-glow: #00bcd4;
+    --light-color-btn-gradient-start: #007bff;
+    --light-color-btn-gradient-end: #0056b3; /* Darker blue */
+    --light-color-primary: #007bff; /* A standard blue */
+    --light-color-secondary: #28a745; /* Green */
+    --light-color-hover-bg: rgba(0, 123, 255, 0.1); /* Blue tint for hover */
+}
+
+/* Helper to expose RGB values for JS dynamic shadows and chart theming */
+:root {
+  --color-primary-rgb: 138, 43, 226; /* Default for dark mode */
+  --color-glow-rgb: 138, 43, 226;
+  --color-text-secondary-rgb: 160, 160, 160;
+  --color-text-primary-rgb: 224, 224, 224; /* Added for Chart.js text color */
+
+  /* Chart.js Specific Colors (Portfolio & Dashboard) */
+  --chart-color-1: #8a2be2; /* Primary */
+  --chart-color-2: #00bcd4; /* Secondary */
+  --chart-color-3: #ff4d4f; /* Negative */
+  --chart-color-4: #00d39d; /* Positive */
+  --chart-color-5: #ffc107; /* Yellow */
+  --chart-color-6: #17a2b8; /* Info Blue */
+  --chart-color-7: #6a0dad; /* Darker Purple */
+  --chart-color-8: #33d17a; /* Lighter Green */
+}
+
+body.light-mode {
+    --color-background: var(--light-color-background);
+    --color-surface: var(--light-color-surface);
+    --color-card-bg: var(--light-color-card-bg);
+    --color-text-primary: var(--light-color-text-primary);
+    --color-text-secondary: var(--light-color-text-secondary);
+    --color-border: var(--light-color-border);
+    --color-glow: var(--light-color-glow);
+    --color-btn-gradient-start: var(--light-color-btn-gradient-start);
+    --color-btn-gradient-end: var(--light-color-btn-gradient-end);
+    --color-primary: var(--light-color-primary);
+    --color-secondary: var(--light-color-secondary);
+    --color-hover-bg: var(--light-color-hover-bg);
+
+    --color-primary-rgb: 0, 123, 255; /* Blue */
+    --color-glow-rgb: 0, 189, 212; /* Cyan from light theme secondary, or similar */
+    --color-text-secondary-rgb: 102, 102, 102;
+    --color-text-primary-rgb: 51, 51, 51;
+
+    /* Chart.js Specific Colors (Portfolio - Light Mode) */
+    --chart-color-1: #007bff; /* Primary Light */
+    --chart-color-2: #28a745; /* Secondary Light */
+    --chart-color-3: #dc3545; /* Danger Red */
+    --chart-color-4: #20c997; /* Teal Green */
+    --chart-color-5: #ffc107; /* Yellow */
+    --chart-color-6: #6f42c1; /* Purple */
+    --chart-color-7: #117864; /* Dark Teal */
+    --chart-color-8: #f8f9fa; /* Light Grey */
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+/* Preloader Styles */
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-background);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+.preloader.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(var(--color-primary-rgb), 0.2);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: var(--color-secondary);
+}
+
+/* Glassmorphism Panel Style */
+.panel {
+    background: var(--color-card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--color-border);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.panel:hover {
+    box-shadow: 0 0 20px rgba(var(--color-glow-rgb), 0.5); /* Enhanced glow on hover */
+}
+
+/* Glowing Border effect */
+.glow-border {
+    position: relative;
+    overflow: hidden;
+}
+
+.glow-border::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    background: linear-gradient(45deg, var(--color-primary), var(--color-secondary), var(--color-primary));
+    background-size: 400% 400%;
+    filter: blur(8px);
+    z-index: -1;
+    opacity: 0.7;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.glow-border:hover::before {
+    animation: glowing 5s linear infinite;
+    opacity: 1;
+}
+
+@keyframes glowing {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/*------------------------------------*\
+  #LAYOUT & STRUCTURE
+\*------------------------------------*/
+.dashboard-container {
+    display: flex;
+    flex-grow: 1;
+    padding-top: 60px; /* Offset for fixed navbar */
+}
+
+.main-content {
+    flex-grow: 1;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr; /* Default to single column */
+    gap: 20px;
+}
+
+/* Specific grid for dashboard page */
+body:not(.portfolio-page):not(.settings-page):not(.market-news-page):not(.chatbot-page) .main-content {
+    grid-template-columns: 1fr; /* Stack elements vertically by default */
+}
+
+.chart-area {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+.stats-summary {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.watchlist {
+    /* No specific grid-column needed, flows naturally */
+}
+
+/*------------------------------------*\
+  #NAVBAR
+\*------------------------------------*/
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background: var(--color-card-bg);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar__brand {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.5em;
+    color: var(--color-primary);
+}
+
+.navbar__brand .logo-icon {
+    margin-right: 10px;
+    color: var(--color-secondary);
+    text-shadow: 0 0 5px var(--color-secondary);
+}
+
+.navbar__center {
+    flex-grow: 1;
+    text-align: center;
+}
+
+.navbar__time {
+    font-size: 1.1em;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+}
+
+.navbar__actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.theme-toggle {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    outline: none;
+    position: relative;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.theme-toggle:hover {
+    box-shadow: 0 0 10px var(--color-primary);
+}
+
+.toggle-icon {
+    font-size: 1.2em;
+    color: var(--color-text-secondary);
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toggle-icon.active {
+    opacity: 1;
+    transform: rotate(0deg);
+}
+
+.toggle-icon.dark {
+    transform: rotate(-90deg);
+}
+
+.toggle-icon.light {
+    transform: rotate(90deg);
+}
+
+body.light-mode .toggle-icon.dark {
+    opacity: 0;
+    transform: rotate(-90deg);
+}
+
+body.light-mode .toggle-icon.light {
+    opacity: 1;
+    transform: rotate(0deg);
+}
+
+body:not(.light-mode) .toggle-icon.light {
+    opacity: 0;
+    transform: rotate(90deg);
+}
+
+body:not(.light-mode) .toggle-icon.dark {
+    opacity: 1;
+    transform: rotate(0deg);
+}
+
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.user-profile:hover {
+    box-shadow: 0 0 10px rgba(var(--color-glow-rgb), 0.3);
+}
+
+.user-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-primary);
+}
+
+.user-name {
+    font-weight: 500;
+    color: var(--color-text-primary);
+}
+
+.menu-toggle {
+    display: none; /* Hidden on desktop */
+    background: none;
+    border: none;
+    color: var(--color-text-primary);
+    font-size: 1.5em;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+.menu-toggle:hover {
+    color: var(--color-primary);
+}
+
+
+/*------------------------------------*\
+  #SIDEBAR
+\*------------------------------------*/
+.sidebar {
+    width: 250px;
+    background: var(--color-card-bg);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid var(--color-border);
+    padding: 20px 0;
+    transition: all 0.3s ease;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0; /* Prevent sidebar from shrinking */
+}
+
+.sidebar__nav ul {
+    list-style: none;
+}
+
+.sidebar__nav li a {
+    display: flex;
+    align-items: center;
+    padding: 15px 25px;
+    color: var(--color-text-secondary);
+    font-size: 1.1em;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    border-radius: 0 25px 25px 0;
+    margin-right: 10px;
+}
+
+.sidebar__nav li a .icon {
+    margin-right: 15px;
+    font-size: 1.3em;
+    color: var(--color-primary);
+    transition: color 0.3s ease;
+}
+
+.sidebar__nav li a:hover,
+.sidebar__nav li a.active {
+    color: var(--color-text-primary);
+    background-color: var(--color-hover-bg);
+    box-shadow: 0 0 15px rgba(var(--color-glow-rgb), 0.3);
+}
+.sidebar__nav li a:hover .icon,
+.sidebar__nav li a.active .icon {
+    color: var(--color-secondary); /* Make icon stand out more on hover/active */
+}
+
+.sidebar__nav li a.active {
+    font-weight: 600;
+}
+
+/* Glowing border effect for active sidebar link */
+.sidebar__nav li a.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 5px;
+    background: linear-gradient(to bottom, var(--color-primary), var(--color-secondary));
+    border-radius: 0 5px 5px 0;
+}
+
+/*------------------------------------*\
+  #CHART AREA
+\*------------------------------------*/
+.chart-area {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.panel__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.panel__header h3 {
+    font-size: 1.5em;
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.chart-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.chart-btn {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.chart-btn:hover {
+    background-color: var(--color-hover-bg);
+    color: var(--color-text-primary);
+}
+
+.chart-btn.active {
+    background: linear-gradient(45deg, var(--color-btn-gradient-start), var(--color-btn-gradient-end));
+    color: #ffffff;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 15px rgba(var(--color-glow-rgb), 0.5);
+}
+
+.chart-area__placeholder {
+    flex-grow: 1;
+    background: var(--color-surface);
+    border-radius: 10px;
+    display: flex; /* Make it a flex container */
+    align-items: center; /* Center content vertically */
+    justify-content: center; /* Center content horizontally */
+    min-height: 300px; /* Ensure a minimum height for the chart */
+    position: relative;
+    overflow: hidden;
+}
+
+.chart-area__placeholder canvas {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+
+/*------------------------------------*\
+  #STATS SUMMARY
+\*------------------------------------*/
+/* The .stats-summary for dashboard and .portfolio-summary-grid use similar styling */
+.stats-summary, .portfolio-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+
+.stats-card {
+    text-align: center;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 180px;
+}
+
+.stats-card .card-icon {
+    font-size: 2.5em;
+    color: var(--color-primary);
+    margin-bottom: 10px;
+    text-shadow: 0 0 8px rgba(var(--color-primary-rgb), 0.7);
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+.stats-card:hover .card-icon {
+    color: var(--color-secondary);
+    text-shadow: 0 0 10px var(--color-secondary);
+}
+
+
+.stats-card h4 {
+    font-size: 1.1em;
+    color: var(--color-text-secondary);
+    margin-bottom: 5px;
+}
+
+.stats-card p {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.stats-card p.positive {
+    color: var(--color-positive);
+}
+
+.stats-card p.negative {
+    color: var(--color-negative);
+}
+
+/*------------------------------------*\
+  #WATCHLIST
+\*------------------------------------*/
+.watchlist {
+    margin-top: 20px;
+}
+
+.gradient-btn {
+    background: linear-gradient(45deg, var(--color-btn-gradient-start), var(--color-btn-gradient-end));
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(var(--color-primary-rgb), 0.4);
+    outline-color: rgba(var(--color-glow-rgb), 0.5); /* Accessibility for keyboard focus */
+}
+
+.gradient-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(var(--color-primary-rgb), 0.6);
+}
+
+.gradient-btn i {
+    margin-right: 8px;
+}
+
+.watchlist-table-container {
+    overflow-x: auto; /* Ensures table is scrollable on small screens */
+    margin-top: 15px;
+}
+
+.watchlist-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--color-text-primary);
+    min-width: 600px; /* Minimum width for the table */
+}
+
+.watchlist-table th,
+.watchlist-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.watchlist-table th {
+    background-color: var(--color-surface);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.watchlist-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.watchlist-table tbody tr:hover {
+    background-color: var(--color-hover-bg);
+}
+
+.watchlist-table td {
+    background-color: rgba(var(--color-background-rgb, 26, 26, 46), 0.6); /* Slightly darker for rows */
+}
+body.light-mode .watchlist-table td {
+    background-color: rgba(255, 255, 255, 0.7); /* Lighter for light mode rows */
+}
+
+
+.watchlist-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.asset-name {
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.asset-symbol {
+    font-size: 0.9em;
+    color: var(--color-text-secondary);
+    display: block;
+}
+
+.price {
+    font-weight: 500;
+}
+
+.change-positive {
+    color: var(--color-positive);
+}
+
+.change-negative {
+    color: var(--color-negative);
+}
+
+/* Dynamic Sparkline (via CSS variables for clip-path) */
+.sparkline {
+    width: 80px;
+    height: 30px;
+    background: linear-gradient(to right,
+        rgba(0, 211, 157, 0.4) 0%,
+        rgba(0, 211, 157, 0.8) 50%,
+        rgba(0, 211, 157, 0.4) 100%);
+    border-radius: 5px;
+    opacity: 0.7;
+    position: relative;
+    overflow: hidden;
+}
+
+.sparkline.negative {
+    background: linear-gradient(to right,
+        rgba(255, 77, 79, 0.4) 0%,
+        rgba(255, 77, 79, 0.8) 50%,
+        rgba(255, 77, 79, 0.4) 100%);
+}
+
+.sparkline::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.1) 100%);
+    clip-path: polygon(
+        0% var(--p0, 100%), 10% var(--p1, 100%), 20% var(--p2, 100%), 30% var(--p3, 100%),
+        40% var(--p4, 100%), 50% var(--p5, 100%), 60% var(--p6, 100%), 70% var(--p7, 100%),
+        80% var(--p8, 100%), 90% var(--p9, 100%), 100% var(--p10, 100%), 100% 100%, 0% 100%
+    );
+}
+
+.action-buttons button {
+    background: none;
+    border: none;
+    color: var(--color-text-secondary);
+    font-size: 1.1em;
+    cursor: pointer;
+    margin: 0 5px;
+    transition: color 0.2s ease;
+    outline-color: rgba(var(--color-glow-rgb), 0.5);
+}
+
+.action-buttons button:hover {
+    color: var(--color-primary);
+}
+
+
+/*------------------------------------*\
+  #SETTINGS PAGE SPECIFIC STYLES
+\*------------------------------------*/
+.settings-panel {
+    grid-column: 1 / -1; /* Full width */
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.settings-group {
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 20px;
+}
+
+.settings-group:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.settings-group h4 {
+    font-size: 1.3em;
+    color: var(--color-primary);
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(var(--color-primary-rgb), 0.2);
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.setting-item:last-of-type {
+    border-bottom: none;
+}
+
+.setting-item label {
+    flex-grow: 1;
+    font-weight: 500;
+    color: var(--color-text-primary);
+}
+
+.setting-item span {
+    color: var(--color-text-secondary);
+}
+
+.text-input {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    padding: 8px 12px;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.3s ease;
+    width: 250px; /* Fixed width for consistency */
+}
+
+.text-input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 8px rgba(var(--color-primary-rgb), 0.4);
+}
+
+.settings-group .gradient-btn {
+    margin-top: 15px;
+    margin-right: 10px;
+}
+
+.settings-group .gradient-btn.negative-action {
+    background: linear-gradient(45deg, var(--color-negative), #b22222); /* Darker red */
+    box-shadow: 0 4px 15px rgba(255, 77, 79, 0.4);
+}
+.settings-group .gradient-btn.negative-action:hover {
+    box-shadow: 0 6px 20px rgba(255, 77, 79, 0.6);
+}
+
+
+/* Toggle Switch Styling */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 28px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  bottom: 3px;
+  background-color: var(--color-text-secondary);
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px var(--color-primary);
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(20px);
+  -ms-transform: translateX(20px);
+  transform: translateX(20px);
+  background-color: #ffffff;
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 28px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+
+/*------------------------------------*\
+  #MARKET NEWS PAGE SPECIFIC STYLES
+\*------------------------------------*/
+.market-news {
+    grid-column: 1 / -1; /* Full width */
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.news-filters {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap; /* Allow filters to wrap on smaller screens */
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.news-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.news-card__image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.news-card__content {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.news-card__category {
+    font-size: 0.8em;
+    color: var(--color-primary);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.news-card__title {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: 10px;
+    flex-grow: 1; /* Allow title to take up space */
+}
+
+.news-card__meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85em;
+    color: var(--color-text-secondary);
+    margin-bottom: 10px;
+}
+
+.news-card__summary {
+    font-size: 0.9em;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.news-card__read-more {
+    display: inline-block;
+    padding: 8px 15px;
+    background: linear-gradient(45deg, var(--color-primary), var(--color-secondary));
+    color: #ffffff;
+    border-radius: 5px;
+    font-size: 0.9em;
+    align-self: flex-start;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.news-card__read-more:hover {
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(var(--color-primary-rgb), 0.3);
+}
+
+/*------------------------------------*\
+  #CHATBOT PAGE SPECIFIC STYLES
+\*------------------------------------*/
+.chatbot-panel {
+    grid-column: 1 / -1;
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 120px); /* Adjust height to fit screen, consider navbar height */
+}
+
+.chatbot-panel .panel__header {
+    margin-bottom: 0; /* Remove default margin-bottom */
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 15px;
+    flex-shrink: 0; /* Prevent header from shrinking */
+}
+
+.chatbot-panel .panel__header h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-secondary); /* A distinct color for the chatbot header */
+    text-shadow: 0 0 5px var(--color-secondary);
+}
+
+.chat-window {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 20px;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background-color: rgba(var(--color-background-rgb), 0.3); /* Slightly darker for chat background */
+    border-radius: 0 0 10px 10px; /* Rounded bottom corners */
+}
+body.light-mode .chat-window {
+    background-color: rgba(240, 242, 245, 0.7);
+}
+
+
+.chat-message {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    max-width: 80%;
+}
+
+.chat-message.user-message {
+    align-self: flex-end;
+    flex-direction: row-reverse; /* User message on right */
+}
+
+.chat-message.bot-message {
+    align-self: flex-start;
+    flex-direction: row; /* Bot message on left */
+}
+
+.message-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 2px solid var(--color-primary);
+}
+
+.bot-avatar {
+    border-color: var(--color-secondary);
+}
+
+.chat-message p {
+    background-color: var(--color-surface);
+    padding: 12px 18px;
+    border-radius: 20px;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    line-height: 1.4;
+    font-size: 0.95em;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.user-message p {
+    background: linear-gradient(45deg, var(--color-btn-gradient-start), var(--color-btn-gradient-end));
+    color: #ffffff;
+    border-bottom-right-radius: 2px;
+}
+
+.bot-message p {
+    background-color: var(--color-card-bg); /* Use a slightly lighter surface for bot messages */
+    color: var(--color-text-primary);
+    border-bottom-left-radius: 2px;
+}
+
+.message-time {
+    font-size: 0.75em;
+    color: var(--color-text-secondary);
+    margin: 0 5px;
+    flex-shrink: 0;
+}
+
+.chat-input-area {
+    display: flex;
+    padding: 15px 20px;
+    gap: 10px;
+    border-top: 1px solid var(--color-border);
+    flex-shrink: 0; /* Prevent input area from shrinking */
+    background: var(--color-card-bg); /* Match panel background */
+    border-radius: 0 0 15px 15px; /* Match panel's bottom radius */
+}
+
+.chat-input {
+    flex-grow: 1;
+    border-radius: 25px; /* More rounded input */
+    padding: 10px 20px;
+    font-size: 1em;
+}
+
+.chat-input + .gradient-btn {
+    padding: 10px 20px;
+    border-radius: 25px; /* More rounded button */
+}
+
+/* Typing indicator */
+.typing-indicator p {
+    display: flex;
+    gap: 4px;
+    background-color: var(--color-card-bg);
+    color: var(--color-text-primary);
+}
+.typing-indicator span {
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-text-secondary);
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: bounce 1.4s infinite ease-in-out;
+}
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+/*------------------------------------*\
+  #PORTFOLIO PAGE SPECIFIC STYLES
+\*------------------------------------*/
+.portfolio-overview {
+    grid-column: 1 / -1; /* Full width */
+    max-width: 1000px;
+    margin: 0 auto 20px auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.portfolio-chart-container {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px; /* Space from summary grid */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px; /* Ensure a minimum height for the chart */
+}
+
+.portfolio-chart-container h4 {
+    font-size: 1.3em;
+    color: var(--color-text-primary);
+    margin-bottom: 15px;
+}
+
+.portfolio-chart-container canvas {
+    max-width: 350px; /* Limit donut chart size */
+    max-height: 350px;
+}
+
+.holdings,
+.transaction-history {
+    grid-column: 1 / -1; /* Full width */
+    max-width: 1000px;
+    margin: 0 auto;
+    margin-top: 20px; /* Add some space between sections */
+}
+
+.holdings-table-container,
+.transaction-table-container {
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+
+/*------------------------------------*\
+  #RESPONSIVE DESIGN
+\*------------------------------------*/
+
+/* Adjustments for smaller screens (tablets and mobile) */
+@media (max-width: 1024px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+        box-shadow: none;
+    }
+
+    .sidebar__nav ul {
+        display: flex;
+        justify-content: space-around;
+        padding: 10px 0;
+    }
+
+    .sidebar__nav li a {
+        padding: 10px 15px;
+        font-size: 0.9em;
+        flex-direction: column;
+        text-align: center;
+        border-radius: 8px;
+        margin: 0 5px;
+    }
+    .sidebar__nav li a .icon {
+        margin-right: 0;
+        margin-bottom: 5px;
+    }
+
+    .sidebar__nav li a.active::before {
+        height: 5px;
+        width: 100%;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        border-radius: 0 0 5px 5px;
+    }
+
+    .main-content {
+        grid-template-columns: 1fr; /* Single column layout */
+        padding: 15px;
+    }
+
+    .chart-area,
+    .stats-summary,
+    .watchlist,
+    .settings-panel,
+    .market-news,
+    .chatbot-panel,
+    .portfolio-overview, /* Include all new panels for responsiveness */
+    .holdings,
+    .transaction-history {
+        grid-column: 1 / -1; /* All sections span full width */
+    }
+
+    .stats-summary,
+    .portfolio-summary-grid { /* Both use similar grid for stats cards */
+        flex-direction: column;
+    }
+    .stats-card {
+        width: 100%;
+    }
+
+    .navbar__brand .logo-text,
+    .user-name {
+        display: none; /* Hide text on smaller screens */
+    }
+
+    .navbar__brand .logo-icon {
+        margin-right: 0;
+    }
+
+    .navbar__time {
+        font-size: 0.9em;
+    }
+
+    .navbar__actions {
+        gap: 10px;
+    }
+
+    .user-profile {
+        padding: 5px;
+        border-radius: 50%; /* Only show avatar */
+    }
+
+    .panel__header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .chart-controls {
+        width: 100%;
+        justify-content: space-around;
+    }
+    .chart-btn {
+        flex-grow: 1;
+        text-align: center;
+    }
+
+    .setting-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    .setting-item label {
+        width: 100%;
+    }
+    .text-input {
+        width: 100%; /* Full width for inputs on mobile */
+    }
+
+    .news-grid {
+        grid-template-columns: 1fr; /* Single column for news cards on smaller screens */
+    }
+    .news-filters {
+        flex-wrap: wrap;
+    }
+    .news-filters .chart-btn {
+        flex-grow: 1;
+    }
+
+    /* Chatbot specific responsiveness */
+    .chatbot-panel {
+        height: calc(100vh - 100px); /* Adjust for smaller screens */
+    }
+    .chat-message {
+        max-width: 90%;
+    }
+    .chat-input-area {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .chat-input {
+        width: 100%;
+    }
+    .chat-input-area .gradient-btn {
+        width: 100%;
+    }
+
+    .portfolio-overview {
+        padding-top: 15px; /* Adjust padding for overview panel */
+    }
+    .portfolio-chart-container {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        left: -100%; /* Hide off-screen */
+        top: 60px;
+        height: calc(100% - 60px);
+        width: 250px;
+        z-index: 999;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .sidebar.active {
+        left: 0; /* Show sidebar */
+    }
+
+    .sidebar__nav ul {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sidebar__nav li a {
+        flex-direction: row;
+        text-align: left;
+        margin: 5px 10px;
+        border-radius: 8px;
+    }
+    .sidebar__nav li a .icon {
+        margin-right: 15px;
+        margin-bottom: 0;
+    }
+    .sidebar__nav li a.active::before {
+        width: 5px;
+        height: 100%;
+        bottom: auto;
+        top: 0;
+        left: 0;
+        border-radius: 0 5px 5px 0;
+    }
+
+    .menu-toggle {
+        display: block; /* Show hamburger menu */
+    }
+
+    .navbar__center {
+        display: none; /* Hide time on very small screens to save space */
+    }
+}
+
+/* Ensure glowing borders respond to theme change */
+body.light-mode .glow-border::before {
+    background: linear-gradient(45deg, var(--light-color-btn-gradient-start), var(--light-color-btn-gradient-end), var(--light-color-btn-gradient-start));
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Chart.js for interactive charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="loading">
+    <div class="preloader">
+        <div class="spinner"></div>
+    </div>
+    <!-- Navbar: Contains logo, current time, user profile, and theme toggle -->
+    <header class="navbar">
+        <div class="navbar__brand">
+            <i class="fas fa-chart-line logo-icon"></i>
+            <span class="logo-text">TradePulse</span>
+        </div>
+        <div class="navbar__center">
+            <span id="current-time" class="navbar__time"></span>
+        </div>
+        <div class="navbar__actions">
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                <i class="fas fa-sun toggle-icon light"></i>
+                <i class="fas fa-moon toggle-icon dark active"></i>
+            </button>
+            <div class="user-profile">
+                <img src="https://i.pravatar.cc/300?img=68" alt="User Avatar" class="user-avatar">
+                <span class="user-name">TraderX</span>
+            </div>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Sidebar: Navigation links -->
+        <aside class="sidebar" id="sidebar">
+            <nav class="sidebar__nav">
+                <ul>
+                    <li><a href="index.html" class="nav-link"><i class="fas fa-tachometer-alt icon"></i>Dashboard</a></li>
+                    <li><a href="portfolio.html" class="nav-link"><i class="fas fa-wallet icon"></i>Portfolio</a></li>
+                    <li><a href="index.html#watchlist-section" class="nav-link"><i class="fas fa-star icon"></i>Watchlist</a></li>
+                    <li><a href="market-news.html" class="nav-link"><i class="fas fa-newspaper icon"></i>Market News</a></li>
+                    <li><a href="chatbot.html" class="nav-link"><i class="fas fa-robot icon"></i>AI Chatbot</a></li>
+                    <li><a href="settings.html" class="nav-link"><i class="fas fa-cog icon"></i>Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Chart Area -->
+            <section class="chart-area panel" id="dashboard">
+                <div class="panel__header">
+                    <h3>Bitcoin / USD Chart</h3>
+                    <div class="chart-controls" id="chart-timeframes">
+                        <button class="chart-btn active" data-timeframe="1H">1H</button>
+                        <button class="chart-btn" data-timeframe="4H">4H</button>
+                        <button class="chart-btn" data-timeframe="1D">1D</button>
+                        <button class="chart-btn" data-timeframe="1W">1W</button>
+                        <button class="chart-btn" data-timeframe="1M">1M</button>
+                    </div>
+                </div>
+                <div class="chart-area__placeholder">
+                    <canvas id="main-chart" role="img" aria-label="Bitcoin to USD Price Chart"></canvas>
+                </div>
+            </section>
+
+            <!-- Stats Summary Section -->
+            <section class="stats-summary">
+                <div class="stats-card panel glow-border" tabindex="0" role="group" aria-labelledby="total-balance-label">
+                    <i class="fas fa-dollar-sign card-icon"></i>
+                    <h4 id="total-balance-label">Total Balance</h4>
+                    <p id="total-balance">$125,000.67</p>
+                </div>
+                <div class="stats-card panel glow-border" tabindex="0" role="group" aria-labelledby="profit-loss-label">
+                    <i class="fas fa-chart-line card-icon"></i>
+                    <h4 id="profit-loss-label">P/L (24H)</h4>
+                    <p id="profit-loss" class="positive">+$8,750.32</p>
+                </div>
+                <div class="stats-card panel glow-border" tabindex="0" role="group" aria-labelledby="active-trades-label">
+                    <i class="fas fa-exchange-alt card-icon"></i>
+                    <h4 id="active-trades-label">Active Trades</h4>
+                    <p id="active-trades">7</p>
+                </div>
+            </section>
+
+            <!-- Watchlist Table Section -->
+            <section class="watchlist panel" id="watchlist-section">
+                <div class="panel__header">
+                    <h3>My Watchlist</h3>
+                    <button class="gradient-btn" id="add-asset-btn" aria-label="Add new asset to watchlist"><i class="fas fa-plus"></i> Add Asset</button>
+                </div>
+                <div class="watchlist-table-container">
+                    <table class="watchlist-table">
+                        <thead>
+                            <tr>
+                                <th>Asset</th>
+                                <th>Price</th>
+                                <th>24h Change</th>
+                                <th>Sparkline</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="watchlist-body">
+                            <!-- Watchlist data will be injected here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

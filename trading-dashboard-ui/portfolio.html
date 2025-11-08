@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Trading Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Chart.js for interactive charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="loading">
+    <div class="preloader">
+        <div class="spinner"></div>
+    </div>
+    <!-- Navbar: Contains logo, current time, user profile, and theme toggle -->
+    <header class="navbar">
+        <div class="navbar__brand">
+            <i class="fas fa-chart-line logo-icon"></i>
+            <span class="logo-text">TradePulse</span>
+        </div>
+        <div class="navbar__center">
+            <span id="current-time" class="navbar__time"></span>
+        </div>
+        <div class="navbar__actions">
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                <i class="fas fa-sun toggle-icon light"></i>
+                <i class="fas fa-moon toggle-icon dark active"></i>
+            </button>
+            <div class="user-profile">
+                <img src="https://i.pravatar.cc/300?img=68" alt="User Avatar" class="user-avatar">
+                <span class="user-name">TraderX</span>
+            </div>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Sidebar: Navigation links -->
+        <aside class="sidebar" id="sidebar">
+            <nav class="sidebar__nav">
+                <ul>
+                    <li><a href="index.html" class="nav-link"><i class="fas fa-tachometer-alt icon"></i>Dashboard</a></li>
+                    <li><a href="portfolio.html" class="nav-link active"><i class="fas fa-wallet icon"></i>Portfolio</a></li>
+                    <li><a href="index.html#watchlist-section" class="nav-link"><i class="fas fa-star icon"></i>Watchlist</a></li>
+                    <li><a href="market-news.html" class="nav-link"><i class="fas fa-newspaper icon"></i>Market News</a></li>
+                    <li><a href="chatbot.html" class="nav-link"><i class="fas fa-robot icon"></i>AI Chatbot</a></li>
+                    <li><a href="settings.html" class="nav-link"><i class="fas fa-cog icon"></i>Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <section class="portfolio-overview panel">
+                <div class="panel__header">
+                    <h3>Portfolio Overview</h3>
+                </div>
+                <div class="portfolio-summary-grid">
+                    <div class="stats-card panel glow-border" tabindex="0" role="group" aria-labelledby="portfolio-total-value-label">
+                        <i class="fas fa-chart-pie card-icon"></i>
+                        <h4 id="portfolio-total-value-label">Total Portfolio Value</h4>
+                        <p id="portfolio-total-value">$150,000.00</p>
+                    </div>
+                    <div class="stats-card panel glow-border" tabindex="0" role="group" aria-labelledby="portfolio-pnl-alltime-label">
+                        <i class="fas fa-hand-holding-usd card-icon"></i>
+                        <h4 id="portfolio-pnl-alltime-label">P/L (All Time)</h4>
+                        <p id="portfolio-pnl-alltime" class="positive">+$15,000.00</p>
+                    </div>
+                    <div class="stats-card panel glow-border" tabindex="0" role="group" aria-labelledby="portfolio-pnl-today-label">
+                        <i class="fas fa-chart-line card-icon"></i>
+                        <h4 id="portfolio-pnl-today-label">Today's P/L</h4>
+                        <p id="portfolio-pnl-today" class="positive">+$1,200.00</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-chart-container">
+                    <h4>Asset Distribution</h4>
+                    <canvas id="asset-distribution-chart" role="img" aria-label="Asset distribution pie chart"></canvas>
+                </div>
+            </section>
+
+            <section class="holdings panel">
+                <div class="panel__header">
+                    <h3>Current Holdings</h3>
+                </div>
+                <div class="holdings-table-container">
+                    <table class="holdings-table watchlist-table"> <!-- Re-use watchlist table styles -->
+                        <thead>
+                            <tr>
+                                <th>Asset</th>
+                                <th>Quantity</th>
+                                <th>Avg. Buy Price</th>
+                                <th>Current Price</th>
+                                <th>Current Value</th>
+                                <th>P/L</th>
+                            </tr>
+                        </thead>
+                        <tbody id="holdings-body">
+                            <!-- Holdings data will be injected here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="transaction-history panel">
+                <div class="panel__header">
+                    <h3>Transaction History</h3>
+                    <button class="gradient-btn" id="view-all-transactions-btn"><i class="fas fa-history"></i> View All</button>
+                </div>
+                <div class="transaction-table-container">
+                    <table class="transaction-table watchlist-table"> <!-- Re-use watchlist table styles -->
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Asset</th>
+                                <th>Type</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactions-body">
+                            <!-- Transaction data will be injected here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/portfolio.js"></script>
+</body>
+</html>

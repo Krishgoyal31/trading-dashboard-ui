@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Trading Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="loading">
+    <div class="preloader">
+        <div class="spinner"></div>
+    </div>
+    <!-- Navbar: Contains logo, current time, user profile, and theme toggle -->
+    <header class="navbar">
+        <div class="navbar__brand">
+            <i class="fas fa-chart-line logo-icon"></i>
+            <span class="logo-text">TradePulse</span>
+        </div>
+        <div class="navbar__center">
+            <span id="current-time" class="navbar__time"></span>
+        </div>
+        <div class="navbar__actions">
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                <i class="fas fa-sun toggle-icon light"></i>
+                <i class="fas fa-moon toggle-icon dark active"></i>
+            </button>
+            <div class="user-profile">
+                <img src="https://i.pravatar.cc/300?img=68" alt="User Avatar" class="user-avatar">
+                <span class="user-name">TraderX</span>
+            </div>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Sidebar: Navigation links -->
+        <aside class="sidebar" id="sidebar">
+            <nav class="sidebar__nav">
+                <ul>
+                    <li><a href="index.html" class="nav-link"><i class="fas fa-tachometer-alt icon"></i>Dashboard</a></li>
+                    <li><a href="portfolio.html" class="nav-link"><i class="fas fa-wallet icon"></i>Portfolio</a></li>
+                    <li><a href="index.html#watchlist-section" class="nav-link"><i class="fas fa-star icon"></i>Watchlist</a></li>
+                    <li><a href="market-news.html" class="nav-link"><i class="fas fa-newspaper icon"></i>Market News</a></li>
+                    <li><a href="chatbot.html" class="nav-link"><i class="fas fa-robot icon"></i>AI Chatbot</a></li>
+                    <li><a href="settings.html" class="nav-link active"><i class="fas fa-cog icon"></i>Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <section class="settings-panel panel">
+                <div class="panel__header">
+                    <h3>Account Settings</h3>
+                </div>
+
+                <div class="settings-group">
+                    <h4>Appearance</h4>
+                    <div class="setting-item">
+                        <label for="settings-theme-toggle">Theme:</label>
+                        <button id="settings-theme-toggle" class="gradient-btn" aria-label="Toggle Dark/Light Mode"><i class="fas fa-adjust"></i> Toggle Dark/Light Mode</button>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h4>Profile Information</h4>
+                    <div class="setting-item">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" value="TraderX" class="text-input" aria-label="Username input">
+                    </div>
+                    <div class="setting-item">
+                        <label for="email">Email Address:</label>
+                        <input type="email" id="email" value="traderx@example.com" class="text-input" aria-label="Email address input">
+                    </div>
+                    <button class="gradient-btn" onclick="alert('Profile updated!')">Save Profile</button>
+                </div>
+
+                <div class="settings-group">
+                    <h4>Notifications</h4>
+                    <div class="setting-item switch-item">
+                        <label for="email-notif">Email Notifications</label>
+                        <label class="switch">
+                            <input type="checkbox" id="email-notif" checked aria-label="Toggle email notifications">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item switch-item">
+                        <label for="push-notif">Push Notifications</label>
+                        <label class="switch">
+                            <input type="checkbox" id="push-notif" aria-label="Toggle push notifications">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h4>Security</h4>
+                    <button class="gradient-btn" onclick="alert('Redirecting to change password...')">Change Password</button>
+                    <button class="gradient-btn" onclick="alert('Two-Factor Auth settings opened!')">Two-Factor Authentication</button>
+                </div>
+
+                <div class="settings-group">
+                    <h4>Data & Privacy</h4>
+                    <button class="gradient-btn" onclick="alert('Exporting data...')">Export Data</button>
+                    <button class="gradient-btn negative-action" onclick="confirm('Are you sure you want to delete your account?') && alert('Account deletion requested.')">Delete Account</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="assets/js/common.js"></script>
+</body>
+</html>
